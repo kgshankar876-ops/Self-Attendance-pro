@@ -947,7 +947,6 @@
       </div>
       <div class="no-print" style="display: flex; gap: 5px; align-items: center;">
         <input type="month" id="repMonthPicker" onchange="changeReportMonth()" style="padding: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 11px;">
-        <button class="d-btn bg-backup" style="padding: 5px 8px;" onclick="exportMonthlyExcel()">📗 Excel</button>
         <button class="d-btn bg-pdf" style="padding: 5px 8px;" onclick="window.print()">🖨️ PDF</button>
         <button class="d-btn bg-calc" style="padding: 5px 8px;" onclick="closeMonthlyReport()">⬅️ Back</button>
       </div>
@@ -1037,7 +1036,6 @@
     <div class="drawer-btn-grid">
       <button class="d-btn bg-hide" id="toggleHideSecBtn" onclick="toggleHideSection()">🙈 Hide Section</button>
       <button class="d-btn bg-calc" id="toggleCalcBtn" onclick="toggleCalc()">👁️ Hide Calc</button>
-      <button class="d-btn bg-backup" onclick="exportAttendanceExcel()">📗 Excel Sheet</button>
       <button class="d-btn bg-pdf" onclick="closeDrawer(); setTimeout(()=>window.print(), 200);">🖨️ Print / PDF</button>
       <button class="d-btn bg-rep" onclick="closeDrawer(); openMonthlyReport();">📊 All Report</button>
       <button class="d-btn bg-wa d-btn-full" onclick="shareAttendancePhotoWhatsApp()">📷 WhatsApp Photo</button>
@@ -1283,78 +1281,6 @@ function triggerBlobDownload(blob, fileName) {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-}
-
-function escapeCsvCell(value) {
-  const text = String(value ?? '');
-  return `"${text.replace(/"/g, '""')}"`;
-}
-
-function downloadCsv(rows, fileName) {
-  const csv = '\ufeff' + rows.map(row => row.map(escapeCsvCell).join(',')).join('\r\n');
-  triggerBlobDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), fileName);
-}
-
-function exportAttendanceExcel() {
-  saveCurrentRecord();
-  closeDrawer();
-  const worker = getCurrentWorker();
-  const monthText = appState.selectedMonth || '';
-  const statuses = Array.from(document.querySelectorAll('.st')).map(el => el.value);
-  const allTime = Array.from(document.querySelectorAll('.alltime')).map(el => el.value);
-  const upad = Array.from(document.querySelectorAll('.upad')).map(el => el.value);
-  const signs = Array.from(document.querySelectorAll('.sign-cell')).map(el => el.value);
-  const rows = [
-    ['Company', appState.company.name || ''],
-    ['Address', appState.company.addr || ''],
-    ['Worker', worker ? worker.name : ''],
-    ['ID', worker ? worker.card : ''],
-    ['Month', monthText],
-    [],
-    ['Date', 'P/A', 'All Time', 'उपादेयता (₹)', 'Sign']
-  ];
-  const count = Math.max(statuses.length, allTime.length, upad.length, signs.length);
-  for (let i = 0; i < count; i++) {
-    rows.push([i + 1, statuses[i] || '', allTime[i] || '', upad[i] || '', signs[i] || '']);
-  }
-  rows.push([], ['Present', document.getElementById('tP').innerText, 'Half', document.getElementById('tH').innerText, 'Absent', document.getElementById('tA').innerText]);
-  rows.push(['Eff. Days', document.getElementById('tEff').innerText, 'Gross', document.getElementById('tGross').innerText, 'Net', document.getElementById('tSalary').innerText]);
-
-  const companySlug = (appState.company.name || 'Attendance').trim().replace(/\s+/g, '_');
-  downloadCsv(rows, `${companySlug}_${worker?.name || 'Worker'}_${monthText}.csv`);
-}
-
-function exportMonthlyExcel() {
-  const monthText = appState.selectedMonth || '';
-  const rows = [[
-    '#', 'Worker Name', 'ID', 'Rate', 'P', '½', 'A', 'Eff.', 'OT',
-    'Gross', 'उपादेयता', 'Net Salary', 'Sign'
-  ]];
-
-  appState.workers.forEach((worker, idx) => {
-    const key = getRecordKey(worker.id, monthText);
-    const rec = appState.records[key] || { rate: 0, otRate: '', rows: [] };
-    let p = 0, h = 0, a = 0, hours = 0, upad = 0;
-    (rec.rows || []).forEach(row => {
-      if (row.st === 'P') p++;
-      else if (row.st === '½') h++;
-      else if (row.st === 'A') a++;
-      hours += Number(row.at || 0);
-      upad += Number(row.upad || 0);
-    });
-    const eff = p + (h * 0.5);
-    const rate = Number(rec.rate || 0);
-    const otRate = (rec.otRate !== '' && rec.otRate !== undefined) ? Number(rec.otRate) : (rate / 8);
-    const gross = Math.round((eff * rate) + (hours * otRate));
-    const net = Math.round(gross - upad);
-    rows.push([
-      idx + 1, worker.name || `Worker ${idx + 1}`, worker.card || '-', rate,
-      p, h, a, eff, hours, gross, Math.round(upad), net, rec.workerSign || ''
-    ]);
-  });
-
-  const companySlug = (appState.company.name || 'Attendance').trim().replace(/\s+/g, '_');
-  downloadCsv(rows, `${companySlug}_Monthly_${monthText}.csv`);
 }
 
 function exportBackup() {
