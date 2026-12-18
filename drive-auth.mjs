@@ -1,4 +1,5 @@
 export const DRIVE_REDIRECT_PENDING_KEY = 'self_attendance_drive_redirect_pending';
+const LEGACY_DRIVE_REDIRECT_PENDING_KEY = 'vp_attendance_drive_redirect_pending';
 
 export function createDriveAccessRequester({
   auth,
@@ -48,7 +49,14 @@ export async function resolveDriveRedirectAccess({
   storage
 }) {
   const redirectStorage = storage ?? globalThis.localStorage;
-  const expectedUid = redirectStorage.getItem(DRIVE_REDIRECT_PENDING_KEY);
+  let expectedUid = redirectStorage.getItem(DRIVE_REDIRECT_PENDING_KEY);
+  if (!expectedUid) {
+    expectedUid = redirectStorage.getItem(LEGACY_DRIVE_REDIRECT_PENDING_KEY);
+    if (expectedUid) {
+      redirectStorage.setItem(DRIVE_REDIRECT_PENDING_KEY, expectedUid);
+      redirectStorage.removeItem(LEGACY_DRIVE_REDIRECT_PENDING_KEY);
+    }
+  }
   if (!expectedUid) return null;
 
   try {

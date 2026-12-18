@@ -2,14 +2,37 @@ import { DRIVE_REDIRECT_PENDING_KEY } from './drive-auth.mjs';
 
 const ENABLED_KEY = 'self_attendance_drive_sync_enabled';
 const ACCOUNT_KEY = 'self_attendance_drive_sync_account';
+const LEGACY_ENABLED_KEY = 'vp_attendance_drive_sync_enabled';
+const LEGACY_ACCOUNT_KEY = 'vp_attendance_drive_sync_account';
+const LEGACY_REDIRECT_PENDING_KEY = 'vp_attendance_drive_redirect_pending';
 const APP_PROPERTY_KEY = 'selfAttendanceCard';
 const APP_PROPERTY_VALUE = 'automaticBackup';
-const BACKUP_NAME = 'self Attendance Card Auto Backup.json';
+const BACKUP_NAME = 'Kgshankar Attendance Card Auto Backup.json';
 const DRIVE_API = 'https://www.googleapis.com/drive/v3/files';
 const UPLOAD_API = 'https://www.googleapis.com/upload/drive/v3/files';
 
 const statusElement = document.getElementById('driveAutoSyncStatus');
 const toggleButton = document.getElementById('driveAutoSyncBtn');
+if (localStorage.getItem(ENABLED_KEY) === null &&
+    localStorage.getItem(LEGACY_ENABLED_KEY) === 'true') {
+  localStorage.setItem(ENABLED_KEY, 'true');
+  localStorage.removeItem(LEGACY_ENABLED_KEY);
+}
+if (localStorage.getItem(ACCOUNT_KEY) === null) {
+  const legacyAccountUid = localStorage.getItem(LEGACY_ACCOUNT_KEY);
+  if (legacyAccountUid) {
+    localStorage.setItem(ACCOUNT_KEY, legacyAccountUid);
+    localStorage.removeItem(LEGACY_ACCOUNT_KEY);
+  }
+}
+if (!localStorage.getItem(DRIVE_REDIRECT_PENDING_KEY) &&
+    localStorage.getItem(LEGACY_REDIRECT_PENDING_KEY)) {
+  localStorage.setItem(
+    DRIVE_REDIRECT_PENDING_KEY,
+    localStorage.getItem(LEGACY_REDIRECT_PENDING_KEY)
+  );
+  localStorage.removeItem(LEGACY_REDIRECT_PENDING_KEY);
+}
 let enabled = localStorage.getItem(ENABLED_KEY) === 'true';
 let accountUid = localStorage.getItem(ACCOUNT_KEY);
 let cloudUid = window.attendanceCloudUser?.uid || null;

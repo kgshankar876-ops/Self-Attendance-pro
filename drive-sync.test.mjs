@@ -42,7 +42,7 @@ test('authorizes and updates the latest additional Drive backup', async () => {
         ok: true,
         status: 200,
         json: async () => ({
-          files: fileExists ? [{ id: 'drive-file-1', name: 'VP Attendance Card Auto Backup.json' }] : []
+          files: fileExists ? [{ id: 'drive-file-1', name: 'Kgshankar Attendance Card Auto Backup.json' }] : []
         })
       };
     }
@@ -61,14 +61,14 @@ test('authorizes and updates the latest additional Drive backup', async () => {
   state.records['w1_2026-12'].rows[0].st = 'A';
   await window.attendanceDriveSync.syncNow();
 
-  assert.equal(storage.get('vp_attendance_drive_sync_enabled'), 'true');
+  assert.equal(storage.get('self_attendance_drive_sync_enabled'), 'true');
   assert.equal(calls.length, 4);
   assert.match(calls[0].url, /www\.googleapis\.com\/drive\/v3\/files\?/);
   assert.match(calls[0].url, /appProperties/);
   assert.equal(calls[1].method, 'POST');
   assert.equal(calls[1].headers.Authorization, 'Bearer test-token');
   assert.match(calls[1].headers['Content-Type'], /^multipart\/related; boundary=/);
-  assert.match(calls[1].body, /VP Attendance Card Auto Backup\.json/);
+  assert.match(calls[1].body, /Kgshankar Attendance Card Auto Backup\.json/);
   assert.match(calls[1].body, /Worker One/);
   assert.equal(calls[3].method, 'PATCH');
   assert.match(calls[3].url, /drive-file-1\?uploadType=multipart/);
