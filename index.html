@@ -544,8 +544,8 @@
     min-width: 245px;
     max-width: 340px;
     height: 100dvh;
-    background: linear-gradient(180deg, #f7f3ff 0%, #fbfaff 100%);
-    border-right: 2px solid #2c3e50;
+    background: linear-gradient(180deg, #1e4a78 0%, #163a63 100%);
+    border-right: 2px solid #93c5fd;
     box-shadow: 4px 0 16px rgba(0,0,0,0.22);
     z-index: 999;
     transform: translateX(-105%);
@@ -569,10 +569,10 @@
   .drawer-title {
     font-size: 13.5px;
     font-weight: bold;
-    color: #2c3e50;
+    color: #fff;
   }
   .drawer-close {
-    background: #dc3545;
+    background: #3b82f6;
     color: #fff;
     border: none;
     border-radius: 4px;
@@ -583,8 +583,8 @@
   }
 
   .drawer-section {
-    background: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background: rgba(219, 234, 254, 0.96);
+    border: 1px solid #93c5fd;
     border-radius: 6px;
     padding: 7px;
     margin-bottom: 8px;
@@ -592,7 +592,7 @@
   .drawer-sec-title {
     font-size: 11px;
     font-weight: bold;
-    color: #b03060;
+    color: #1e3a8a;
     margin-bottom: 5px;
     text-transform: uppercase;
   }
@@ -606,7 +606,7 @@
     display: block;
     font-size: 10.5px;
     font-weight: 600;
-    color: #495057;
+    color: #1e3a5f;
     margin-bottom: 2px;
   }
   .drawer-field select, .drawer-field input {
@@ -711,6 +711,17 @@
   .bg-github { background: #24292f; }
   .bg-insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
   .bg-yt { background: #ff0000; }
+  .side-drawer .drawer-close,
+  .side-drawer .d-btn,
+  .side-drawer .d-btn.icon-only {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    border-color: #60a5fa;
+    color: #fff;
+  }
+  .side-drawer .d-btn:hover,
+  .side-drawer .drawer-close:hover {
+    filter: brightness(1.08);
+  }
   .backup-tools { margin-top: 5px; }
   .backup-tools summary {
     width: 28px;
