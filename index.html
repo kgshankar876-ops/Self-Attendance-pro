@@ -141,6 +141,26 @@
     background: #dee2e6;
   }
 
+  .menu-dots-btn, .nav-arrow-btn, .drawer-close, .d-btn, .cloud-conflict-apply {
+    box-shadow: 0 3px 0 rgba(15, 23, 42, 0.24), 0 5px 10px rgba(15, 23, 42, 0.16);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  }
+  button:hover:not(:disabled), .d-btn:hover, .cloud-conflict-apply:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 rgba(15, 23, 42, 0.24), 0 7px 12px rgba(15, 23, 42, 0.18);
+  }
+  button:active:not(:disabled), .d-btn:active, .cloud-conflict-apply:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.24), 0 2px 4px rgba(15, 23, 42, 0.14);
+    filter: brightness(0.94);
+  }
+  button:focus-visible, .d-btn:focus-visible, .backup-tools summary:focus-visible,
+  .cloud-conflict-apply:focus-visible {
+    outline: 2px solid #217346;
+    outline-offset: 2px;
+  }
+
   /* Main Screen Worker Switch Arrows Bar */
   .main-arrow-bar {
     display: flex;
@@ -584,6 +604,15 @@
     grid-template-columns: 1fr 1fr;
     gap: 5px;
   }
+  .drawer-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .drawer-action-buttons .d-btn {
+    flex: 0 0 auto;
+  }
   .d-btn {
     padding: 6px 6px;
     border: none;
@@ -626,7 +655,6 @@
   .d-btn.icon-only.bg-github { background: #24292f; border-color: #24292f; color: #fff; }
   .d-btn.icon-only.bg-insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); border-color: #dc2743; color: #fff; }
   .d-btn.icon-only.bg-yt { background: #ff0000; border-color: #ff0000; color: #fff; }
-  .d-btn.icon-only:hover { filter: brightness(.92); }
   .d-btn.icon-only.d-btn-full {
     width: 40px;
     grid-column: auto;
@@ -641,10 +669,6 @@
     stroke-linecap: round;
     stroke-linejoin: round;
     flex: 0 0 auto;
-  }
-  .icon-only:focus-visible, .menu-dots-btn:focus-visible, .nav-arrow-btn:focus-visible {
-    outline: 2px solid #217346;
-    outline-offset: 2px;
   }
   .d-btn-full {
     grid-column: span 2;
@@ -678,7 +702,11 @@
     line-height: 24px;
     list-style: none;
     text-align: center;
+    box-shadow: 0 2px 0 rgba(15, 23, 42, 0.2), 0 4px 7px rgba(15, 23, 42, 0.12);
+    transition: filter 0.12s ease, box-shadow 0.12s ease;
   }
+  .backup-tools summary:hover { filter: brightness(0.96); }
+  .backup-tools summary:active { box-shadow: 0 1px 0 rgba(15, 23, 42, 0.2); }
   .backup-tools summary::-webkit-details-marker { display: none; }
   .backup-tools[open] summary { transform: rotate(180deg); }
   .backup-tools .drawer-btn-grid { margin-top: 5px; }
@@ -1135,9 +1163,9 @@
     <div class="drawer-sec-title">💾 3-Month Data & Drive</div>
     <div class="retention-note" id="retentionStatus">3 महीने का डेटा सुरक्षित रखा जाता है।</div>
     <div class="retention-note" id="driveAutoSyncStatus" role="status">Google Drive Auto Backup तैयार हो रहा है…</div>
-    <div class="drawer-btn-grid">
-      <button class="d-btn icon-only bg-gdrive" id="driveAutoSyncBtn" type="button" title="Google Drive Auto Backup चालू करें" aria-label="Google Drive Auto Backup चालू करें"><svg class="button-icon"><use href="#icon-drive"/></svg></button>
-      <button class="d-btn icon-only bg-reset" onclick="resetCurrentMonth()" title="इस महीने का डेटा साफ़ करें" aria-label="इस महीने का डेटा साफ़ करें" hidden><svg class="button-icon"><use href="#icon-broom"/></svg></button>
+    <div class="drawer-action-buttons">
+      <button class="d-btn bg-gdrive" id="driveAutoSyncBtn" type="button" title="Google Drive Auto Backup चालू करें" aria-label="Google Drive Auto Backup चालू करें"><svg class="button-icon"><use href="#icon-drive"/></svg>Google Drive</button>
+      <button class="d-btn bg-reset" onclick="resetCurrentMonth()" title="इस महीने का डेटा साफ़ करें" aria-label="इस महीने का डेटा साफ़ करें"><svg class="button-icon"><use href="#icon-broom"/></svg>Reset</button>
     </div>
     <div class="save-badge" id="saveStatus">✓ Auto-saved</div>
     <details class="backup-tools">
