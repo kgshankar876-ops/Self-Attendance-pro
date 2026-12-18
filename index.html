@@ -272,6 +272,86 @@
   table.att-table tbody tr:nth-child(odd) td:not(:first-child) {
     background: rgba(255, 255, 255, 0.65);
   }
+  .sheet-toolbar {
+    display: grid;
+    grid-template-columns: 58px 28px 1fr;
+    align-items: center;
+    min-height: 26px;
+    border: 1px solid #8d9aa5;
+    border-bottom: 0;
+    background: #edf2f7;
+  }
+  .sheet-name-box {
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #9da7af;
+    background: #fff;
+    color: #44515d;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .formula-icon {
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #9da7af;
+    color: #6b2d82;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+  }
+  .formula-bar {
+    height: 25px;
+    display: flex;
+    align-items: center;
+    padding: 0 7px;
+    background: #fff;
+    color: #44515d;
+    font-size: 10.5px;
+  }
+  .excel-column {
+    display: block;
+    color: #b8d5b8;
+    font-size: 8px;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  table.att-table tbody td,
+  table.rep-table tbody td {
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+  table.att-table tbody td:focus-within,
+  table.att-table tbody td.selected-cell,
+  table.rep-table tbody td:focus-within {
+    box-shadow: inset 0 0 0 1.5px #217346;
+  }
+  table.rep-table tbody tr:nth-child(even) td {
+    background: #f8fbf9;
+  }
+  table.rep-table tbody tr:nth-child(odd) td {
+    background: #fff;
+  }
+  table.rep-table tbody td:first-child {
+    background: #edf2f7;
+    color: #44515d;
+    font-weight: 700;
+  }
+  .excel-sheet-tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    margin-top: 5px;
+    padding: 2px 10px;
+    border: 1px solid #9da7af;
+    border-bottom: 0;
+    background: #f7faf8;
+    color: #217346;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
 
   select.st {
     width: 100%;
@@ -808,20 +888,26 @@
     </div>
 
     <!-- Full-Screen 1-31 Table (All Dates Visible Without Scrolling) -->
+    <div class="sheet-toolbar" aria-label="Excel-style attendance sheet">
+      <span class="sheet-name-box" id="sheetNameBox">A1</span>
+      <span class="formula-icon">fx</span>
+      <span class="formula-bar" id="formulaBar">Attendance Sheet</span>
+    </div>
     <div class="table-wrapper">
       <table class="att-table">
         <thead>
           <tr>
-            <th style="width: 12%;">Date</th>
-            <th style="width: 21%;">P / A</th>
-            <th style="width: 20%;">All Time</th>
-            <th style="width: 24%;">उपादेयता (₹)</th>
-            <th style="width: 23%;">Sign</th>
+            <th style="width: 12%;"><span class="excel-column">A</span>Date</th>
+            <th style="width: 21%;"><span class="excel-column">B</span>P / A</th>
+            <th style="width: 20%;"><span class="excel-column">C</span>All Time</th>
+            <th style="width: 24%;"><span class="excel-column">D</span>उपादेयता (₹)</th>
+            <th style="width: 23%;"><span class="excel-column">E</span>Sign</th>
           </tr>
         </thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
+    <span class="excel-sheet-tab" id="attendanceSheetTab">Attendance</span>
 
     <!-- Compact Calculation & Salary Summary Section -->
     <div class="summary-section" id="calcSection">
@@ -861,28 +947,34 @@
       </div>
       <div class="no-print" style="display: flex; gap: 5px; align-items: center;">
         <input type="month" id="repMonthPicker" onchange="changeReportMonth()" style="padding: 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 11px;">
+        <button class="d-btn bg-backup" style="padding: 5px 8px;" onclick="exportMonthlyExcel()">📗 Excel</button>
         <button class="d-btn bg-pdf" style="padding: 5px 8px;" onclick="window.print()">🖨️ PDF</button>
         <button class="d-btn bg-calc" style="padding: 5px 8px;" onclick="closeMonthlyReport()">⬅️ Back</button>
       </div>
     </div>
 
+    <div class="sheet-toolbar" aria-label="Excel-style monthly salary sheet">
+      <span class="sheet-name-box">A1</span>
+      <span class="formula-icon">fx</span>
+      <span class="formula-bar" id="reportFormulaBar">Monthly Salary Sheet</span>
+    </div>
     <div class="report-table-wrap">
       <table class="rep-table">
         <thead>
           <tr>
-            <th>#</th>
-            <th>Worker Name</th>
-            <th>ID</th>
-            <th>Rate</th>
-            <th>P</th>
-            <th>½</th>
-            <th>A</th>
-            <th>Eff.</th>
-            <th>OT</th>
-            <th>Gross</th>
-            <th>उपादेयता</th>
-            <th>Net Salary</th>
-            <th>Sign</th>
+            <th><span class="excel-column">A</span>#</th>
+            <th><span class="excel-column">B</span>Worker Name</th>
+            <th><span class="excel-column">C</span>ID</th>
+            <th><span class="excel-column">D</span>Rate</th>
+            <th><span class="excel-column">E</span>P</th>
+            <th><span class="excel-column">F</span>½</th>
+            <th><span class="excel-column">G</span>A</th>
+            <th><span class="excel-column">H</span>Eff.</th>
+            <th><span class="excel-column">I</span>OT</th>
+            <th><span class="excel-column">J</span>Gross</th>
+            <th><span class="excel-column">K</span>उपादेयता</th>
+            <th><span class="excel-column">L</span>Net Salary</th>
+            <th><span class="excel-column">M</span>Sign</th>
           </tr>
         </thead>
         <tbody id="reportRows"></tbody>
@@ -945,6 +1037,7 @@
     <div class="drawer-btn-grid">
       <button class="d-btn bg-hide" id="toggleHideSecBtn" onclick="toggleHideSection()">🙈 Hide Section</button>
       <button class="d-btn bg-calc" id="toggleCalcBtn" onclick="toggleCalc()">👁️ Hide Calc</button>
+      <button class="d-btn bg-backup" onclick="exportAttendanceExcel()">📗 Excel Sheet</button>
       <button class="d-btn bg-pdf" onclick="closeDrawer(); setTimeout(()=>window.print(), 200);">🖨️ Print / PDF</button>
       <button class="d-btn bg-rep" onclick="closeDrawer(); openMonthlyReport();">📊 All Report</button>
       <button class="d-btn bg-wa d-btn-full" onclick="shareSummaryWhatsApp()">💬 WhatsApp Summary</button>
@@ -1192,6 +1285,78 @@ function triggerBlobDownload(blob, fileName) {
   URL.revokeObjectURL(url);
 }
 
+function escapeCsvCell(value) {
+  const text = String(value ?? '');
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+function downloadCsv(rows, fileName) {
+  const csv = '\ufeff' + rows.map(row => row.map(escapeCsvCell).join(',')).join('\r\n');
+  triggerBlobDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), fileName);
+}
+
+function exportAttendanceExcel() {
+  saveCurrentRecord();
+  closeDrawer();
+  const worker = getCurrentWorker();
+  const monthText = appState.selectedMonth || '';
+  const statuses = Array.from(document.querySelectorAll('.st')).map(el => el.value);
+  const allTime = Array.from(document.querySelectorAll('.alltime')).map(el => el.value);
+  const upad = Array.from(document.querySelectorAll('.upad')).map(el => el.value);
+  const signs = Array.from(document.querySelectorAll('.sign-cell')).map(el => el.value);
+  const rows = [
+    ['Company', appState.company.name || ''],
+    ['Address', appState.company.addr || ''],
+    ['Worker', worker ? worker.name : ''],
+    ['ID', worker ? worker.card : ''],
+    ['Month', monthText],
+    [],
+    ['Date', 'P/A', 'All Time', 'उपादेयता (₹)', 'Sign']
+  ];
+  const count = Math.max(statuses.length, allTime.length, upad.length, signs.length);
+  for (let i = 0; i < count; i++) {
+    rows.push([i + 1, statuses[i] || '', allTime[i] || '', upad[i] || '', signs[i] || '']);
+  }
+  rows.push([], ['Present', document.getElementById('tP').innerText, 'Half', document.getElementById('tH').innerText, 'Absent', document.getElementById('tA').innerText]);
+  rows.push(['Eff. Days', document.getElementById('tEff').innerText, 'Gross', document.getElementById('tGross').innerText, 'Net', document.getElementById('tSalary').innerText]);
+
+  const companySlug = (appState.company.name || 'Attendance').trim().replace(/\s+/g, '_');
+  downloadCsv(rows, `${companySlug}_${worker?.name || 'Worker'}_${monthText}.csv`);
+}
+
+function exportMonthlyExcel() {
+  const monthText = appState.selectedMonth || '';
+  const rows = [[
+    '#', 'Worker Name', 'ID', 'Rate', 'P', '½', 'A', 'Eff.', 'OT',
+    'Gross', 'उपादेयता', 'Net Salary', 'Sign'
+  ]];
+
+  appState.workers.forEach((worker, idx) => {
+    const key = getRecordKey(worker.id, monthText);
+    const rec = appState.records[key] || { rate: 0, otRate: '', rows: [] };
+    let p = 0, h = 0, a = 0, hours = 0, upad = 0;
+    (rec.rows || []).forEach(row => {
+      if (row.st === 'P') p++;
+      else if (row.st === '½') h++;
+      else if (row.st === 'A') a++;
+      hours += Number(row.at || 0);
+      upad += Number(row.upad || 0);
+    });
+    const eff = p + (h * 0.5);
+    const rate = Number(rec.rate || 0);
+    const otRate = (rec.otRate !== '' && rec.otRate !== undefined) ? Number(rec.otRate) : (rate / 8);
+    const gross = Math.round((eff * rate) + (hours * otRate));
+    const net = Math.round(gross - upad);
+    rows.push([
+      idx + 1, worker.name || `Worker ${idx + 1}`, worker.card || '-', rate,
+      p, h, a, eff, hours, gross, Math.round(upad), net, rec.workerSign || ''
+    ]);
+  });
+
+  const companySlug = (appState.company.name || 'Attendance').trim().replace(/\s+/g, '_');
+  downloadCsv(rows, `${companySlug}_Monthly_${monthText}.csv`);
+}
+
 function exportBackup() {
   const { blob, fileName } = buildBackupFile();
   triggerBlobDownload(blob, fileName);
@@ -1424,19 +1589,26 @@ function buildRows(daysInMonth) {
     tr.innerHTML = `
       <td>${String(d).padStart(2, '0')}</td>
       <td>
-        <select class="st" onchange="calc()">
+        <select class="st" onchange="calc(); updateFormulaBar('B${d}', this.value)">
           <option value=""></option>
           <option value="P">P</option>
           <option value="A">A</option>
           <option value="½">½</option>
         </select>
       </td>
-      <td><input class="num-input alltime" type="number" step="0.5" placeholder="-" oninput="calc()"></td>
-      <td><input class="num-input upad" type="number" step="1" placeholder="-" oninput="calc()"></td>
-      <td><input class="num-input sign-cell" type="text" oninput="saveCurrentRecord()"></td>
+      <td><input class="num-input alltime" type="number" step="0.5" placeholder="-" onfocus="updateFormulaBar('C${d}', this.value)" oninput="calc(); updateFormulaBar('C${d}', this.value)"></td>
+      <td><input class="num-input upad" type="number" step="1" placeholder="-" onfocus="updateFormulaBar('D${d}', this.value)" oninput="calc(); updateFormulaBar('D${d}', this.value)"></td>
+      <td><input class="num-input sign-cell" type="text" onfocus="updateFormulaBar('E${d}', this.value)" oninput="saveCurrentRecord(); updateFormulaBar('E${d}', this.value)"></td>
     `;
     tbody.appendChild(tr);
   }
+}
+
+function updateFormulaBar(cellAddress, value) {
+  const nameBox = document.getElementById('sheetNameBox');
+  const formulaBar = document.getElementById('formulaBar');
+  if (nameBox) nameBox.textContent = cellAddress;
+  if (formulaBar) formulaBar.textContent = value || '';
 }
 
 function loadCurrentRecord() {
