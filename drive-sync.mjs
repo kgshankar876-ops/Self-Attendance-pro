@@ -1,10 +1,10 @@
 import { DRIVE_REDIRECT_PENDING_KEY } from './drive-auth.mjs';
 
-const ENABLED_KEY = 'vp_attendance_drive_sync_enabled';
-const ACCOUNT_KEY = 'vp_attendance_drive_sync_account';
-const APP_PROPERTY_KEY = 'vpAttendanceCard';
+const ENABLED_KEY = 'self_attendance_drive_sync_enabled';
+const ACCOUNT_KEY = 'self_attendance_drive_sync_account';
+const APP_PROPERTY_KEY = 'selfAttendanceCard';
 const APP_PROPERTY_VALUE = 'automaticBackup';
-const BACKUP_NAME = 'VP Attendance Card Auto Backup.json';
+const BACKUP_NAME = 'self Attendance Card Auto Backup.json';
 const DRIVE_API = 'https://www.googleapis.com/drive/v3/files';
 const UPLOAD_API = 'https://www.googleapis.com/upload/drive/v3/files';
 
