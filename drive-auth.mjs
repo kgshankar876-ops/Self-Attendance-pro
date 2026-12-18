@@ -1,4 +1,4 @@
-export const DRIVE_REDIRECT_PENDING_KEY = 'vp_attendance_drive_redirect_pending';
+export const DRIVE_REDIRECT_PENDING_KEY = 'self_attendance_drive_redirect_pending';
 
 export function createDriveAccessRequester({
   auth,
