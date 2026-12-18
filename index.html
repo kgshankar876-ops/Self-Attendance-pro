@@ -111,6 +111,29 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .company-name-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    max-width: 100%;
+  }
+  .company-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 30px;
+    height: 18px;
+    padding: 0 6px;
+    border: 1px solid #8b5cf6;
+    border-radius: 999px;
+    background: #ede9fe;
+    color: #6d28d9;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+  }
   .addr {
     font-size: 10px;
     color: #555;
@@ -521,7 +544,7 @@
     min-width: 245px;
     max-width: 340px;
     height: 100dvh;
-    background: #fff;
+    background: linear-gradient(180deg, #f7f3ff 0%, #fbfaff 100%);
     border-right: 2px solid #2c3e50;
     box-shadow: 4px 0 16px rgba(0,0,0,0.22);
     z-index: 999;
@@ -959,7 +982,10 @@
   <div class="header-box">
     <div style="width: 32px;"></div>
     <div class="header-title-wrap">
-      <h1 class="company-name editable-field" id="companyName" contenteditable="true" data-placeholder="कंपनी का नाम लिखें" oninput="updateCompany()"></h1>
+      <div class="company-name-row">
+        <h1 class="company-name editable-field" id="companyName" contenteditable="true" data-placeholder="कंपनी का नाम लिखें" oninput="updateCompany()"></h1>
+        <span class="company-badge" aria-label="Verified company">PRO</span>
+      </div>
       <div class="addr editable-field" id="companyAddr" contenteditable="true" data-placeholder="कंपनी का पता लिखें" oninput="saveCompany()"></div>
     </div>
     <button class="menu-dots-btn" onclick="openDrawer()" title="Menu & Settings" aria-label="Menu & Settings">⋮</button>
