@@ -81,6 +81,9 @@
     flex: 1;
     text-align: center;
     min-width: 0;
+    background: #333333;
+    border-radius: 6px;
+    padding: 3px 8px;
   }
   .editable-field {
     outline: none;
@@ -103,7 +106,7 @@
   }
 
   h1.company-name {
-    color: #b03060;
+    color: #f5a6bd;
     margin: 0;
     font-size: 16px;
     letter-spacing: 0.3px;
@@ -138,12 +141,20 @@
   }
   .addr {
     font-size: 10px;
-    color: #555;
+    color: #e5e5e5;
     margin-top: 1px;
     line-height: 1.1;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  .header-title-wrap .editable-field:hover,
+  .header-title-wrap .editable-field:focus {
+    background: #444444;
+    border-color: #aaaaaa;
+  }
+  .header-title-wrap .editable-field:empty:before {
+    color: #bbbbbb;
   }
 
   .menu-dots-btn {
@@ -962,8 +973,9 @@
     .editable-field, .sign-val { border-color: transparent !important; background: transparent !important; }
     .editable-field:empty:before, .sign-val:empty:before { content: ""; }
     .header-box { display: block; text-align: center; padding-bottom: 4px; margin-bottom: 6px; }
-    h1.company-name { font-size: 19px; }
-    .addr { font-size: 11px; margin-top: 1px; }
+    .header-title-wrap { background: transparent; padding: 0; }
+    h1.company-name { color: #b03060; font-size: 19px; }
+    .addr { color: #555; font-size: 11px; margin-top: 1px; }
     .info-grid { margin-bottom: 6px; font-size: 11px; }
     .info-item { padding: 3px 8px; }
     .info-label, .info-val { font-size: 11px; max-width: none; }
