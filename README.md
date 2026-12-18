@@ -1,5 +1,5 @@
 # Self-Attendance Pro
-[![Self-Attendance-pro](https://api.netlify.com/api/v1/badges/b6ecee13-1132-474c-8137-ac5d668d33ea/deploy-Self Attendance pro)](https://app.netlify.com/projects/drive-auto-backup/deploys)
+[![Self-At](https://app.netlify.com/projects/drive-auto-backup/deploys)
 
 वर्कर्स की दैनिक उपस्थिति, वेतन और मासिक रिपोर्ट मैनेज करने के लिए एक simple और fast Progressive Web App।
 
