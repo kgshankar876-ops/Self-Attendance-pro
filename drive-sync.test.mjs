@@ -122,5 +122,5 @@ test('keeps redirect authorization until Firebase restores the matching user', a
 
   assert.match(button.textContent, /Auto Backup बंद करें/);
   assert.match(status.textContent, /Google Drive जुड़ गया/);
-  assert.equal(storage.get('vp_attendance_drive_sync_enabled'), 'true');
+  assert.equal(storage.get('self_attendance_drive_sync_enabled'), 'true');
 });
