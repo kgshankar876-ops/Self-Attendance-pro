@@ -1040,7 +1040,7 @@
       <button class="d-btn bg-backup" onclick="exportAttendanceExcel()">📗 Excel Sheet</button>
       <button class="d-btn bg-pdf" onclick="closeDrawer(); setTimeout(()=>window.print(), 200);">🖨️ Print / PDF</button>
       <button class="d-btn bg-rep" onclick="closeDrawer(); openMonthlyReport();">📊 All Report</button>
-      <button class="d-btn bg-wa d-btn-full" onclick="shareSummaryWhatsApp()">💬 WhatsApp Summary</button>
+      <button class="d-btn bg-wa d-btn-full" onclick="shareSummaryWhatsApp()">💬 WhatsApp Summary + Photo</button>
     </div>
   </div>
 
@@ -1423,7 +1423,137 @@ function shareSummaryWhatsApp() {
     `*Net Salary: ${net}*`
   ];
   const msg = encodeURIComponent(lines.join('\n'));
-  window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener,noreferrer');
+  const text = lines.join('\n');
+
+  createAttendanceSheetImage().then(async (file) => {
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          title: `${compName} — Attendance Summary`,
+          text,
+          files: [file]
+        });
+        return;
+      } catch (error) {
+        if (error && error.name === 'AbortError') return;
+      }
+    }
+
+    triggerBlobDownload(file, file.name);
+    window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener,noreferrer');
+  }).catch(() => {
+    window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener,noreferrer');
+  });
+}
+
+function createAttendanceSheetImage() {
+  return new Promise((resolve, reject) => {
+    const canvas = document.createElement('canvas');
+    const width = 900;
+    const rowHeight = 25;
+    const height = 1120;
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      reject(new Error('Canvas is not supported'));
+      return;
+    }
+
+    const w = getCurrentWorker();
+    const compName = appState.company.name || 'Company';
+    const wName = (w && w.name) ? w.name : 'Worker';
+    const wCard = (w && w.card) ? w.card : '-';
+    const monthText = document.getElementById('dispMonth').innerText || appState.selectedMonth || '-';
+    const statusCells = Array.from(document.querySelectorAll('.st'));
+    const timeCells = Array.from(document.querySelectorAll('.alltime'));
+    const upadCells = Array.from(document.querySelectorAll('.upad'));
+    const signCells = Array.from(document.querySelectorAll('.sign-cell'));
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, width, height);
+    ctx.strokeStyle = '#333333';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(20, 20, width - 40, height - 40);
+
+    ctx.fillStyle = '#1f2937';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 34px Arial';
+    ctx.fillText(compName, width / 2, 66);
+
+    ctx.textAlign = 'left';
+    ctx.font = '20px Arial';
+    ctx.fillText(`Worker: ${wName}   ID: ${wCard}`, 40, 105);
+    ctx.fillText(`Month: ${monthText}`, 40, 132);
+
+    const tableTop = 155;
+    const columns = [40, 140, 370, 560, 720, 860];
+    const headers = ['Date', 'P/A', 'All Time', 'उपादेयता', 'Sign'];
+
+    ctx.fillStyle = '#2c3e50';
+    ctx.fillRect(columns[0], tableTop, columns[5] - columns[0], 36);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 18px Arial';
+    ctx.textAlign = 'center';
+    headers.forEach((header, index) => {
+      ctx.fillText(header, (columns[index] + columns[index + 1]) / 2, tableTop + 24);
+    });
+
+    ctx.font = '16px Arial';
+    ctx.textAlign = 'center';
+    const count = Math.max(statusCells.length, timeCells.length, upadCells.length, signCells.length);
+    for (let i = 0; i < count; i++) {
+      const y = tableTop + 36 + (i * rowHeight);
+      ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#f4f6f7';
+      ctx.fillRect(columns[0], y, columns[5] - columns[0], rowHeight);
+      ctx.strokeStyle = '#7a8794';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(columns[0], y, columns[5] - columns[0], rowHeight);
+
+      for (let c = 0; c < 5; c++) {
+        ctx.beginPath();
+        ctx.moveTo(columns[c], y);
+        ctx.lineTo(columns[c], y + rowHeight);
+        ctx.stroke();
+      }
+
+      const values = [
+        String(i + 1).padStart(2, '0'),
+        statusCells[i]?.value || '',
+        timeCells[i]?.value || '',
+        upadCells[i]?.value || '',
+        signCells[i]?.value || ''
+      ];
+      ctx.fillStyle = '#111111';
+      values.forEach((value, index) => {
+        ctx.fillText(value, (columns[index] + columns[index + 1]) / 2, y + 18);
+      });
+    }
+
+    const summaryY = tableTop + 36 + (count * rowHeight) + 28;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#1f2937';
+    ctx.font = 'bold 18px Arial';
+    const present = document.getElementById('tP').innerText;
+    const half = document.getElementById('tH').innerText;
+    const absent = document.getElementById('tA').innerText;
+    const eff = document.getElementById('tEff').innerText;
+    const gross = document.getElementById('tGross').innerText;
+    const upad = document.getElementById('tUpad').innerText;
+    const net = document.getElementById('tSalary').innerText;
+    ctx.fillText(`P: ${present}    ½: ${half}    A: ${absent}`, 40, summaryY);
+    ctx.fillText(`Eff. Days: ${eff}    Gross: ${gross}`, 40, summaryY + 28);
+    ctx.fillText(`उपादेयता: ${upad}    Net Salary: ${net}`, 40, summaryY + 56);
+
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        reject(new Error('Could not create image'));
+        return;
+      }
+      const safeName = `${compName}_${wName}_${monthText}`.replace(/[^\w.-]+/g, '_');
+      resolve(new File([blob], `${safeName}_attendance.png`, { type: 'image/png' }));
+    }, 'image/png');
+  });
 }
 
 /* ==================== COMPANY & WATERMARK ==================== */
