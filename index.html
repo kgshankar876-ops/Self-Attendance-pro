@@ -636,6 +636,12 @@
   .drawer-action-buttons .d-btn {
     flex: 0 0 auto;
   }
+  .drawer-action-buttons .drive-sync-btn {
+    flex: 0 0 100%;
+    width: 100%;
+    min-height: 44px;
+    font-size: 14px;
+  }
   .d-btn {
     padding: 6px 6px;
     border: none;
@@ -1229,7 +1235,7 @@
     <div class="retention-note" id="retentionStatus">3 महीने का डेटा सुरक्षित रखा जाता है।</div>
     <div class="retention-note" id="driveAutoSyncStatus" role="status">Google Drive Auto Backup तैयार हो रहा है…</div>
     <div class="drawer-action-buttons">
-      <button class="d-btn bg-gdrive" id="driveAutoSyncBtn" type="button" title="Google Drive Auto Backup चालू करें" aria-label="Google Drive Auto Backup चालू करें"><svg class="button-icon"><use href="#icon-drive"/></svg>Google Drive</button>
+      <button class="d-btn bg-gdrive drive-sync-btn" id="driveAutoSyncBtn" type="button" title="Google Drive Auto Backup चालू करें" aria-label="Google Drive Auto Backup चालू करें"><svg class="button-icon"><use href="#icon-drive"/></svg>Google Drive</button>
     </div>
     <div class="save-badge" id="saveStatus">✓ Auto-saved</div>
     <details class="backup-tools">
