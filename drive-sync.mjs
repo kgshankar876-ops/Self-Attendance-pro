@@ -51,11 +51,13 @@ function setStatus(message) {
 
 function updateButton() {
   const connected = Boolean(accessToken && cloudUid && cloudUid === accountUid);
-  toggleButton.textContent = connected
-    ? '⏸️ Google Drive Auto Backup बंद करें'
+  const label = connected
+    ? 'Google Drive Auto Backup बंद करें'
     : enabled
-      ? '🔐 Google Drive से फिर जुड़ें'
-      : '☁️ Google Drive Auto Backup चालू करें';
+      ? 'Google Drive से फिर जुड़ें'
+      : 'Google Drive Auto Backup चालू करें';
+  toggleButton.setAttribute('aria-label', label);
+  toggleButton.title = label;
 }
 
 function clearAccess() {

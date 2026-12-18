@@ -10,6 +10,8 @@ test('authorizes and updates the latest additional Drive backup', async () => {
   const button = {
     textContent: '',
     disabled: false,
+    attributes: {},
+    setAttribute: (name, value) => button.attributes[name] = value,
     addEventListener: (name, callback) => listeners.set(name, callback)
   };
   const state = {
@@ -86,6 +88,8 @@ test('keeps redirect authorization until Firebase restores the matching user', a
   const button = {
     textContent: '',
     disabled: false,
+    attributes: {},
+    setAttribute: (name, value) => button.attributes[name] = value,
     addEventListener: (name, callback) => listeners.set(name, callback)
   };
   globalThis.window = {
@@ -120,7 +124,7 @@ test('keeps redirect authorization until Firebase restores the matching user', a
     detail: { uid: 'user-1', email: 'worker@example.com' }
   });
 
-  assert.match(button.textContent, /Auto Backup बंद करें/);
+  assert.equal(button.attributes['aria-label'], 'Google Drive Auto Backup बंद करें');
   assert.match(status.textContent, /Google Drive जुड़ गया/);
   assert.equal(storage.get('self_attendance_drive_sync_enabled'), 'true');
 });
