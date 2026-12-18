@@ -903,6 +903,7 @@
   <symbol id="icon-youtube" viewBox="0 0 24 24"><path d="M22 12s0-4-1-5-4-1-9-1-8 0-9 1-1 5-1 5 0 4 1 5 4 1 9 1 8 0 9-1 1-5 1-5Z"/><path d="m10 9 5 3-5 3z"/></symbol>
   <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></symbol>
   <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/></symbol>
 </svg>
 
 <div class="card" id="mainCard">
@@ -1139,6 +1140,7 @@
       <a class="d-btn icon-only bg-insta" href="https://Kgshanker.page.link/1Crm" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><svg class="button-icon"><use href="#icon-instagram"/></svg></a>
       <a class="d-btn icon-only bg-yt" href="https://yt.openinapp.co/exl2r" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><svg class="button-icon"><use href="#icon-youtube"/></svg></a>
       <a class="d-btn icon-only bg-github" href="https://github.com/kgshankar527/Vp-Attendance-Card-" target="_blank" rel="noopener noreferrer" title="GitHub Repository" aria-label="GitHub Repository"><svg class="button-icon"><use href="#icon-code"/></svg></a>
+      <button class="d-btn icon-only bg-calc" onclick="shareApp()" title="Share this app" aria-label="Share this app"><svg class="button-icon"><use href="#icon-share"/></svg></button>
     </div>
   </div>
 </div>
@@ -1283,6 +1285,32 @@ function openDrawer() {
 function closeDrawer() {
   document.getElementById('sideDrawer').classList.remove('open');
   document.getElementById('drawerBackdrop').classList.remove('open');
+}
+
+async function shareApp() {
+  const shareData = {
+    title: 'Self-Attendance Pro',
+    text: 'Self-Attendance Pro attendance app',
+    url: window.location.href
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+      return;
+    } catch (error) {
+      if (error?.name === 'AbortError') return;
+      console.error('Native app sharing failed:', error);
+    }
+  }
+
+  try {
+    await navigator.clipboard.writeText(shareData.url);
+    alert('App link copied. अब इसे WhatsApp पर share कर सकते हैं।');
+  } catch (error) {
+    console.error('Could not copy the app link:', error);
+    window.prompt('इस app का link copy करके share करें:', shareData.url);
+  }
 }
 
 /* ==================== HIDE SECTION & CALC TOGGLES ==================== */
