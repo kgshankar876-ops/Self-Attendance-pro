@@ -743,7 +743,10 @@
   .backup-tools summary:active { box-shadow: 0 1px 0 rgba(15, 23, 42, 0.2); }
   .backup-tools summary::-webkit-details-marker { display: none; }
   .backup-tools[open] summary { transform: rotate(180deg); }
-  .backup-tools .drawer-btn-grid { margin-top: 5px; }
+  .backup-tools .drawer-btn-grid {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 5px;
+  }
 
   .retention-note {
     font-size: 10px;
@@ -1202,7 +1205,6 @@
     <div class="retention-note" id="driveAutoSyncStatus" role="status">Google Drive Auto Backup तैयार हो रहा है…</div>
     <div class="drawer-action-buttons">
       <button class="d-btn bg-gdrive" id="driveAutoSyncBtn" type="button" title="Google Drive Auto Backup चालू करें" aria-label="Google Drive Auto Backup चालू करें"><svg class="button-icon"><use href="#icon-drive"/></svg>Google Drive</button>
-      <button class="d-btn bg-reset" onclick="resetCurrentMonth()" title="इस महीने का डेटा साफ़ करें" aria-label="इस महीने का डेटा साफ़ करें"><svg class="button-icon"><use href="#icon-broom"/></svg>Reset</button>
     </div>
     <div class="save-badge" id="saveStatus">✓ Auto-saved</div>
     <details class="backup-tools">
@@ -1210,6 +1212,7 @@
       <div class="drawer-btn-grid">
         <button class="d-btn icon-only bg-backup" onclick="exportBackup()" title="Download backup" aria-label="Download backup"><svg class="button-icon"><use href="#icon-download"/></svg></button>
         <button class="d-btn icon-only bg-restore" onclick="document.getElementById('importFile').click()" title="Restore from backup" aria-label="Restore from backup"><svg class="button-icon"><use href="#icon-upload"/></svg></button>
+        <button class="d-btn icon-only bg-reset" onclick="resetCurrentMonth()" title="इस महीने का डेटा साफ़ करें" aria-label="इस महीने का डेटा साफ़ करें"><svg class="button-icon"><use href="#icon-broom"/></svg></button>
         <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
       </div>
     </details>
