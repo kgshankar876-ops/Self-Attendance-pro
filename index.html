@@ -1040,7 +1040,7 @@
       <button class="d-btn bg-backup" onclick="exportAttendanceExcel()">📗 Excel Sheet</button>
       <button class="d-btn bg-pdf" onclick="closeDrawer(); setTimeout(()=>window.print(), 200);">🖨️ Print / PDF</button>
       <button class="d-btn bg-rep" onclick="closeDrawer(); openMonthlyReport();">📊 All Report</button>
-      <button class="d-btn bg-wa d-btn-full" onclick="shareSummaryWhatsApp()">💬 WhatsApp Summary + Photo</button>
+      <button class="d-btn bg-wa d-btn-full" onclick="shareAttendancePhotoWhatsApp()">📷 WhatsApp Photo</button>
     </div>
   </div>
 
@@ -1395,42 +1395,18 @@ function importBackup(event) {
   reader.readAsText(file);
 }
 
-/* ==================== WHATSAPP ATTENDANCE SUMMARY ==================== */
-function shareSummaryWhatsApp() {
+/* ==================== WHATSAPP ATTENDANCE PHOTO ==================== */
+function shareAttendancePhotoWhatsApp() {
   saveCurrentRecord();
   const w = getCurrentWorker();
   const compName = appState.company.name || 'Company';
   const wName = (w && w.name) ? w.name : 'Worker';
-  const wCard = (w && w.card) ? w.card : '-';
-  const monthText = document.getElementById('dispMonth').innerText || appState.selectedMonth || '-';
-
-  const p = document.getElementById('tP').innerText;
-  const h = document.getElementById('tH').innerText;
-  const a = document.getElementById('tA').innerText;
-  const ot = document.getElementById('tT').innerText;
-  const eff = document.getElementById('tEff').innerText;
-  const gross = document.getElementById('tGross').innerText;
-  const upad = document.getElementById('tUpad').innerText;
-  const net = document.getElementById('tSalary').innerText;
-
-  const lines = [
-    `*${compName} — Attendance Summary*`,
-    `Worker: ${wName} (ID: ${wCard})`,
-    `Month: ${monthText}`,
-    `Present (P): ${p} | Half (½): ${h} | Absent (A): ${a}`,
-    `Effective Days: ${eff} | All Time: ${ot} hrs`,
-    `Gross Pay: ${gross} | उपादेयता (-): ${upad}`,
-    `*Net Salary: ${net}*`
-  ];
-  const msg = encodeURIComponent(lines.join('\n'));
-  const text = lines.join('\n');
 
   createAttendanceSheetImage().then(async (file) => {
     if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
         await navigator.share({
-          title: `${compName} — Attendance Summary`,
-          text,
+          title: `${compName} — ${wName} Attendance`,
           files: [file]
         });
         return;
@@ -1440,9 +1416,10 @@ function shareSummaryWhatsApp() {
     }
 
     triggerBlobDownload(file, file.name);
-    window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener,noreferrer');
-  }).catch(() => {
-    window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener,noreferrer');
+    window.open('https://wa.me/', '_blank', 'noopener,noreferrer');
+  }).catch((error) => {
+    console.error('Could not create attendance photo', error);
+    alert('Attendance photo नहीं बन पाई। कृपया दोबारा कोशिश करें।');
   });
 }
 
