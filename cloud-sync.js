@@ -116,8 +116,7 @@ if (!hasFirebaseConfig) {
       auth,
       GoogleAuthProvider,
       reauthenticateWithPopup,
-      reauthenticateWithRedirect,
-      shouldUseRedirect: () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+      reauthenticateWithRedirect
     });
     let activeUser = null;
     let unsubscribeSnapshot = null;
