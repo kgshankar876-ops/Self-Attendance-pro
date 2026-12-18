@@ -539,6 +539,24 @@
   .bg-github { background: #24292f; }
   .bg-insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
   .bg-yt { background: #ff0000; }
+  .backup-tools { margin-top: 5px; }
+  .backup-tools summary {
+    width: 28px;
+    height: 24px;
+    margin-left: auto;
+    border-radius: 4px;
+    background: #eef2f6;
+    color: #495057;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    list-style: none;
+    text-align: center;
+  }
+  .backup-tools summary::-webkit-details-marker { display: none; }
+  .backup-tools[open] summary { transform: rotate(180deg); }
+  .backup-tools .drawer-btn-grid { margin-top: 5px; }
 
   .retention-note {
     font-size: 10px;
@@ -933,7 +951,7 @@
     </div>
   </div>
 
-  <!-- 3. 3-Month Retention, Google Drive & Backup/Restore -->
+  <!-- 3. 3-Month Retention, Google Drive & local backup -->
   <div class="drawer-section">
     <div class="drawer-sec-title">☁️ Gmail Account & Cloud Sync</div>
     <div class="retention-note" id="cloudAccountStatus" role="status">Firebase setup जाँच रहे हैं…</div>
@@ -949,13 +967,17 @@
     <div class="retention-note" id="driveAutoSyncStatus" role="status">Google Drive Auto Backup तैयार हो रहा है…</div>
     <div class="drawer-btn-grid">
       <button class="d-btn bg-gdrive d-btn-full" id="driveAutoSyncBtn" type="button">☁️ Google Drive Auto Backup</button>
-      <button class="d-btn bg-backup" onclick="exportBackup()">💾 Backup</button>
-      <button class="d-btn bg-restore" onclick="document.getElementById('importFile').click()">📂 Restore</button>
-      <button class="d-btn bg-gdrive d-btn-full" onclick="backupToGoogleDrive()">☁️ Google Drive Backup</button>
       <button class="d-btn bg-reset d-btn-full" onclick="resetCurrentMonth()">🔄 Reset Month Data</button>
-      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
     </div>
     <div class="save-badge" id="saveStatus">✓ Auto-saved</div>
+    <details class="backup-tools">
+      <summary title="लोकल Backup और Restore" aria-label="लोकल Backup और Restore">⌄</summary>
+      <div class="drawer-btn-grid">
+        <button class="d-btn bg-backup" onclick="exportBackup()">💾 Backup</button>
+        <button class="d-btn bg-restore" onclick="document.getElementById('importFile').click()">📂 Restore</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+      </div>
+    </details>
   </div>
 
   <!-- 4. Social & GitHub Links -->
@@ -1148,7 +1170,7 @@ function applyCalcVisibility() {
   }
 }
 
-/* ==================== BACKUP, GOOGLE DRIVE & RESTORE ==================== */
+/* ==================== LOCAL BACKUP & RESTORE ==================== */
 function buildBackupFile() {
   persistState();
   const dataStr = JSON.stringify(appState, null, 2);
@@ -1173,27 +1195,6 @@ function triggerBlobDownload(blob, fileName) {
 function exportBackup() {
   const { blob, fileName } = buildBackupFile();
   triggerBlobDownload(blob, fileName);
-}
-
-function backupToGoogleDrive() {
-  const { blob, fileName } = buildBackupFile();
-  if (navigator.share && navigator.canShare) {
-    const fileObj = new File([blob], fileName, { type: 'application/json' });
-    if (navigator.canShare({ files: [fileObj] })) {
-      navigator.share({
-        title: fileName,
-        text: 'Google Drive Backup File (3 Months Attendance Data)',
-        files: [fileObj]
-      }).catch(() => {
-        triggerBlobDownload(blob, fileName);
-        window.open('https://drive.google.com/drive/my-drive', '_blank', 'noopener,noreferrer');
-      });
-      return;
-    }
-  }
-  triggerBlobDownload(blob, fileName);
-  alert(`बैकअप फ़ाइल (${fileName}) डाउनलोड हो गई है। अब खुल रहे Google Drive में इसे अपलोड करें।`);
-  window.open('https://drive.google.com/drive/my-drive', '_blank', 'noopener,noreferrer');
 }
 
 function importBackup(event) {
