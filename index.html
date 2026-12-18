@@ -904,6 +904,7 @@
   <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></symbol>
   <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
   <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/></symbol>
+  <symbol id="icon-install" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 6v9m-4-4 4 4 4-4m-7 7h6"/></symbol>
 </svg>
 
 <div class="card" id="mainCard">
@@ -1141,6 +1142,7 @@
       <a class="d-btn icon-only bg-yt" href="https://yt.openinapp.co/exl2r" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><svg class="button-icon"><use href="#icon-youtube"/></svg></a>
       <a class="d-btn icon-only bg-github" href="https://github.com/kgshankar527/Vp-Attendance-Card-" target="_blank" rel="noopener noreferrer" title="GitHub Repository" aria-label="GitHub Repository"><svg class="button-icon"><use href="#icon-code"/></svg></a>
       <button class="d-btn icon-only bg-calc" onclick="shareApp()" title="Share this app" aria-label="Share this app"><svg class="button-icon"><use href="#icon-share"/></svg></button>
+      <button class="d-btn icon-only bg-calc" id="installAppBtn" onclick="installApp()" title="Install app" aria-label="Install app"><svg class="button-icon"><use href="#icon-install"/></svg></button>
     </div>
   </div>
 </div>
@@ -1311,6 +1313,51 @@ async function shareApp() {
     console.error('Could not copy the app link:', error);
     window.prompt('इस app का link copy करके share करें:', shareData.url);
   }
+}
+
+let deferredInstallPrompt = null;
+
+function setupPwaInstall() {
+  const installButton = document.getElementById('installAppBtn');
+  const isInstalled = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  installButton.hidden = isInstalled;
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    installButton.hidden = false;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    installButton.hidden = true;
+  });
+}
+
+async function installApp() {
+  if (deferredInstallPrompt) {
+    const installPrompt = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    try {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
+        document.getElementById('installAppBtn').hidden = true;
+      }
+    } catch (error) {
+      console.error('App installation prompt failed:', error);
+      alert('Install prompt नहीं खुला। Browser menu से “Install app” चुनें।');
+    }
+    return;
+  }
+
+  const isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isAppleMobile) {
+    alert('Safari में Share बटन दबाएँ, फिर “Add to Home Screen” चुनें।');
+    return;
+  }
+  alert('Browser menu (⋮) खोलें और “Install app” या “Add to Home Screen” चुनें।');
 }
 
 /* ==================== HIDE SECTION & CALC TOGGLES ==================== */
@@ -1964,6 +2011,7 @@ renderWorkerDropdown();
 applyHideSectionVisibility();
 applyCalcVisibility();
 loadCurrentRecord();
+setupPwaInstall();
  if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch((err) => {
