@@ -668,7 +668,7 @@
   .d-btn.icon-only.bg-del { background: #dc3545; border-color: #dc3545; color: #fff; }
   .d-btn.icon-only.bg-pdf { background: #b03060; border-color: #b03060; color: #fff; }
   .d-btn.icon-only.bg-calc { background: #2c3e50; border-color: #2c3e50; color: #fff; }
-  .d-btn.icon-only.bg-rep { background: #198754; border-color: #198754; color: #fff; }
+  .d-btn.icon-only.bg-rep { background: #0f9d8a; border-color: #0f9d8a; color: #fff; }
   .d-btn.icon-only.bg-hide { background: #6f42c1; border-color: #6f42c1; color: #fff; }
   .d-btn.icon-only.bg-backup { background: #0f5132; border-color: #0f5132; color: #fff; }
   .d-btn.icon-only.bg-restore { background: #084298; border-color: #084298; color: #fff; }
@@ -678,6 +678,8 @@
   .d-btn.icon-only.bg-github { background: #24292f; border-color: #24292f; color: #fff; }
   .d-btn.icon-only.bg-insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); border-color: #dc2743; color: #fff; }
   .d-btn.icon-only.bg-yt { background: #ff0000; border-color: #ff0000; color: #fff; }
+  .d-btn.icon-only.bg-share { background: #0d9488; border-color: #0d9488; color: #fff; }
+  .d-btn.icon-only.bg-install { background: #7c3aed; border-color: #7c3aed; color: #fff; }
   .d-btn.icon-only.d-btn-full {
     width: 40px;
     grid-column: auto;
@@ -701,7 +703,7 @@
   .bg-del { background: #dc3545; }
   .bg-pdf { background: #b03060; }
   .bg-calc { background: #2c3e50; }
-  .bg-rep { background: #198754; }
+  .bg-rep { background: #0f9d8a; }
   .bg-hide { background: #6f42c1; }
   .bg-backup { background: #0f5132; }
   .bg-restore { background: #084298; }
@@ -711,12 +713,22 @@
   .bg-github { background: #24292f; }
   .bg-insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
   .bg-yt { background: #ff0000; }
-  .side-drawer .drawer-close,
-  .side-drawer .d-btn,
-  .side-drawer .d-btn.icon-only {
+  .bg-share { background: #0d9488; }
+  .bg-install { background: #7c3aed; }
+  .bg-signout { background: #64748b; }
+  .side-drawer .drawer-close {
     background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
     border-color: #60a5fa;
     color: #fff;
+  }
+  .cloud-account-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .cloud-account-btn.bg-gdrive {
+    background: #188038;
   }
   .side-drawer .d-btn:hover,
   .side-drawer .drawer-close:hover {
@@ -1207,8 +1219,8 @@
     <div class="drawer-sec-title">☁️ Gmail Account & Cloud Sync</div>
     <div class="retention-note" id="cloudAccountStatus" role="status">Firebase setup जाँच रहे हैं…</div>
     <div class="drawer-btn-grid">
-      <button class="d-btn icon-only bg-gdrive" id="cloudSignInBtn" onclick="window.attendanceCloud?.signIn()" title="Gmail से लॉगिन" aria-label="Gmail से लॉगिन"><svg class="button-icon"><use href="#icon-mail"/></svg></button>
-      <button class="d-btn icon-only bg-reset" id="cloudSignOutBtn" onclick="window.attendanceCloud?.signOut()" title="लॉग आउट" aria-label="लॉग आउट" hidden><svg class="button-icon"><use href="#icon-signout"/></svg></button>
+      <button class="d-btn bg-gdrive cloud-account-btn" id="cloudSignInBtn" onclick="window.attendanceCloud?.signIn()" title="Gmail से लॉगिन" aria-label="Gmail से लॉगिन"><svg class="button-icon"><use href="#icon-mail"/></svg>Gmail से लॉगिन</button>
+      <button class="d-btn bg-signout cloud-account-btn" id="cloudSignOutBtn" onclick="window.attendanceCloud?.signOut()" title="लॉग आउट" aria-label="लॉग आउट" hidden><svg class="button-icon"><use href="#icon-signout"/></svg>लॉग आउट</button>
     </div>
   </div>
 
@@ -1238,8 +1250,8 @@
       <a class="d-btn icon-only bg-insta" href="https://Kgshanker.page.link/1Crm" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><svg class="button-icon"><use href="#icon-instagram"/></svg></a>
       <a class="d-btn icon-only bg-yt" href="https://yt.openinapp.co/exl2r" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><svg class="button-icon"><use href="#icon-youtube"/></svg></a>
       <a class="d-btn icon-only bg-github" href="https://github.com/kgshankar527/Vp-Attendance-Card-" target="_blank" rel="noopener noreferrer" title="GitHub Repository" aria-label="GitHub Repository"><svg class="button-icon"><use href="#icon-code"/></svg></a>
-      <button class="d-btn icon-only bg-calc" onclick="shareApp()" title="Share this app" aria-label="Share this app"><svg class="button-icon"><use href="#icon-share"/></svg></button>
-      <button class="d-btn icon-only bg-calc" id="installAppBtn" onclick="installApp()" title="Install app" aria-label="Install app"><svg class="button-icon"><use href="#icon-install"/></svg></button>
+      <button class="d-btn icon-only bg-share" onclick="shareApp()" title="Share this app" aria-label="Share this app"><svg class="button-icon"><use href="#icon-share"/></svg></button>
+      <button class="d-btn icon-only bg-install" id="installAppBtn" onclick="installApp()" title="Install app" aria-label="Install app"><svg class="button-icon"><use href="#icon-install"/></svg></button>
     </div>
   </div>
 </div>
