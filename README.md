@@ -84,3 +84,11 @@ Owner के लिए screenshots को repository के [`screenshot`](./scr
 ---
 
 <p align="center">Made for easy worker attendance and salary management.</p>
+<span class="badge badge--solid">नया</span>
+<span class="badge badge--outline">Draft</span>
+<span class="badge badge--soft">PRO</span>
+<span class="badge badge--success">सक्रिय</span>
+<span class="badge badge--warning">लंबित</span>
+<span class="badge badge--danger">रद्द</span>
+<span class="badge badge--info">जानकारी</span>
+<span class="badge badge--gradient">विशेष</span>
