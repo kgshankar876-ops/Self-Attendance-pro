@@ -8,9 +8,9 @@ import {
   resolveDriveRedirectAccess
 } from './drive-auth.mjs';
 
-const CLOUD_OWNER_KEY = 'vp_attendance_cloud_owner';
-const CLOUD_SYNCED_STATE_KEY = 'vp_attendance_cloud_synced_state';
-const CLOUD_CONFLICT_KEY = 'vp_attendance_cloud_conflict';
+const CLOUD_OWNER_KEY = 'self_attendance_cloud_owner';
+const CLOUD_SYNCED_STATE_KEY = 'self_attendance_cloud_synced_state';
+const CLOUD_CONFLICT_KEY = 'self_attendance_cloud_conflict';
 const firebaseConfig = window.firebaseConfig || {};
 const cloudStatus = document.getElementById('cloudAccountStatus');
 const signInButton = document.getElementById('cloudSignInBtn');
